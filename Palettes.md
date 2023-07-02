@@ -1,0 +1,6 @@
+# Palette Editor
+
+## Navigation
+
+## Layout
+
