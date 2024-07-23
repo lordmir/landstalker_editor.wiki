@@ -4,7 +4,7 @@
 
 The string editor allows you to edit any of the strings in the game.
 
-![String Editor](assets\strings1.png)
+![String Editor](assets/strings1.png)
 
 ## Sections
 
