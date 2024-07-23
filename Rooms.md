@@ -27,6 +27,18 @@ The following is a summary of each part of the room editor:
 7. *Tile Swap view* - this lists all of the tile swaps and doors that are active in the room, and provides controls for adding and removing tile swaps and doors. See [Editing Tile Swaps](#editing-tile-swaps) and [Editing Doors](#editing-doors).
 7. *Room Editor Toolbar* - This provides a number of useful controls for editing the room. See [Toolbar](#toolbar).
 
+### Selectable Items
+
+The following items can be selected in the room editor:
+
+A. *Entities*: these are the moving objects (sprites) that the player interacts with. The entity properties window can be opened by double-clicking on the entity. See [Editing Entities](#editing-entities).
+
+B. *Warps*: these are the floor regions that link two rooms together. Right clicking on a warp region will open up the accompanying room. See [Editing Warps](#editing-warps).
+
+C. *Doors*: these are used to indicate tiles that should be used for the door open effect. When a player opens a door, the foreground cells of the marked region are cleared. The door open effect can be previewed by right clicking the region. See [Editing Doors](#editing-doors).
+
+D. *Tile Swaps*: these are used to indicate tiles that should be copied from source to destination when a specific event occurs. Source regions are marked as blue, and destination regions are marked in red.  The tile swap can be previewed by right clicking either region. See [Editing Tile Swaps](#editing-tile-swaps).
+
 ## Layers
 
 ![Heightmap Overlay](assets/map2.png)
