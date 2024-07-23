@@ -1,4 +1,4 @@
-[Home](Home) > [General](General)
+[Home](Home) > General
 
 # General information about the Landstalker Editor
 
@@ -10,13 +10,15 @@ The screen is divided into three sections:
 
 1. Browser - this is where you can open the individual assets.
 2. Properties - this is where you can adjust the properties of assets - e.g. the palette that should be used.
-3. Editor pane - this is where editing takes place
+3. Editor pane - this is main area where editing takes place
 
 ## File Management
 
-The *File* menu contains options for managing files:
+The *File* menu contains many options for managing files:
 
 ![File Menu](assets/main3.png)
+
+Here is an explanation of each menu item:
 
 ### 1. Open File
 
