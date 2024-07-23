@@ -4,7 +4,7 @@
 
 When you open the editor, you will see this screen:
 
-![Editor](assets\main1.png)
+![Editor](assets/main1.png)
 
 The screen is divided into three sections:
 
@@ -16,7 +16,7 @@ The screen is divided into three sections:
 
 The *File* menu contains options for managing files:
 
-![File Menu](assets\main3.png)
+![File Menu](assets/main3.png)
 
 ### 1. Open File
 
