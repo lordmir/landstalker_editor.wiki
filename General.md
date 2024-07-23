@@ -76,7 +76,7 @@ This option simply repeats the last "Save As" operation, overwriting the previou
 
 This saves all assets and runs the assembly build process. The output from the build is shown below:
 
-![Build ROM](assets\main5.png)
+![Build ROM](assets/main5.png)
 
 The output ROM is written to the specified file and the checksum is recalculated.
 
@@ -96,7 +96,7 @@ This lists the last 10 files that have been opened. The file can be re-opened by
 
 This menu item opens a dialog, allowing various build preferences to be specified.
 
-![Preferences Dialog](assets\preferences.png)
+![Preferences Dialog](assets/preferences.png)
 
 1. *Clone When Saving Assembly to Empty Directory* - If ticked, the disassembly repository will automatically be cloned if an empty directory is selected when saving an assembly. Note that this requires [git](https://git-scm.com/) to be installed on the system.
 
