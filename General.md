@@ -1,3 +1,5 @@
+[Home](Home) > [General](General)
+
 # General information about the Landstalker Editor
 
 When you open the editor, you will see this screen:
