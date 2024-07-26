@@ -86,31 +86,177 @@ The layers pane can be used to control the visibility and opacity of individual 
 
 ![Entities Pane](assets/map5.png)
 
+The Entities pane shows all entities that belong to this room. Each line of the list has the following format: `Index: (X, Y, Z) Entity Type`.
+
+You can select an entity by scrolling through the list and clicking on the appropriate line. Double clicking brings up the [Entity Properties](#entity-properties) window.
+
+The buttons have the following actions:
+
+1. Add new entity.
+2. Delete selected entity.
+3. Move selected entity up list.
+4. Move selected entity down list.
+
 ### Entity Properties
 
 ![Entity Properties](assets/map4.png)
+
+This is the Entity Properties window, it is opened by:
+
+* Double clicking on an entity in the room view.
+* Double clicking on an entity description in the Entities pane.
+* Selecting an Entity and clicking the Open Properties toolbar button.
+
+The following properties can be changed:
+
+1. *Entity Type*: The type of the entity.
+2. *X*: The X position of the entity (i.e. the position along the SW/NE axis).
+3. *Y*: The Y position of the entity (i.e. the position along the SE/NW axis).
+4. *Z*: The Z position of the entity (i.e. how high the entity is above the ground).
+5. *Orientation*: The direction that the entity should face. Note that not all entity types support this option.
+6. *Palette*: The palette to use. There are two built-in options: Player and Room. If the other palette options are selected, then the game will attempt to load the appropriate palette for that entity into the selected palette slot. This has the potential to cause a "Palette Clash" - this will show up in the [Errors](#errors) subscreen if this is the case.
+7. *Speed*: How fast the entity moves. Speed 0 is a special value, a speed of 0 means that the entity is fixed in place and will not move from its starting location.
+8. *Behaviour*: The behaviour of the entity. These act as simple scripts that control the entity.
+
+    Sample values:
+
+    | Behaviour Value | Description                                          |
+    |-----------------|------------------------------------------------------|
+    | 0               | Do nothing                                           |
+    | 1               | Random walk (used for NPCs)                          |
+    | 2               | Shop item (used for items in shops)                  |
+    | 4               | Change direction on collision (used for NPC animals) |
+    | 905             | Rebound from walls                                   |
+
+    There are 1023 possible behaviours, they can be discovered by looking at entities in existing rooms.
+
+    Note that Enemy AI is handled separately from the behaviour, enemies should usually have a behaviour value of 0.
+
+9. *Dialogue*: This selects the character ID that should be used when talking with this entity. Each value represents a character slot in the [Room Character Table](#editing-dialogue).
+10. *Hostile*: Ticked if the entity should be hostile. This makes the player take damage if he collides with the entity, and makes the entity take damage if the player attacks it. It also enables the enemy AI, if it exists for the selected entity type.
+11. *No Rotate*: If ticked, the entity will not rotate, and stay facing the initially configured direction.
+12. *No Pickup*: If ticked, the player will be prevented from picking up the entity.
+13. *Has Dialogue*: If ticked, the player will be able to talk to the entity.
+14. *Visible*: If unticked, the object will be invisible and the player / other entities will be able to pass through its hitbox.
+15. *Solid*: If unticked, the player and other entities will be able to pass through this entities' hitbox.
+16. *Gravity*: If unticked, then the entity will be frozen in the air and will not fall to the ground.
+17. *Friction*: If ticked, then the entity will also move any entities that are on top of it. If unticked, then any entities resting on top of the entity will slide off.
+18. *Reserved*: A spare value not used in the game.
+19. *Copy Tiles*: If ticked, an optimisation is enabled where the entity graphics are duplicated from another entity. This can save a considerable amount of graphics memory on the console. This setting is best used for entities that the player can't interact with and do not have any special animations.
+20. *Tile Source*: If *Copy Tiles* is enabled, then this indicates the Entity ID that should be used as the source copy location for the graphics.
 
 ## Editing Warps
 
 ![Warps Pane](assets/map6.png)
 
+The warp editor lists all the warps in the room. Each line of the list has the following format: `Index: <Source Room ID> (<Src X>, <Src Y>) <-> <Destination Room ID> (<Dest X>, <Dest Y>)`.
+
+You can select a warp by scrolling through the list and clicking on the appropriate line. Double clicking brings up the [Warp Properties](#warp-properties) window. Left clicking on a warp will also select it.
+
+A warp can be traversed by right clicking on it. This will open up the accompanying room in the room editor. The game maps can be navigated in this manner.
+
+Note that warps are _always_ bidirectional. It is not possible to create a one-way warp. You can simulate a one-way warp by not adding the warp to the destination's [heightmap](Heightmap).
+
+The selected warp can be deleted by clicking the *Delete Warp* button (2) or by pressing `Shift+Delete`. Note: if the warp is no longer required, then it should also be removed from the [heightmap](Heightmap).
+
+A warp can be added by clicking the *Add Warp* button (1) or `Shift+Insert`. Before the warp can be modified, a destination room will need to be set.
+
+There are two ways to do this:
+1. Open the destination room in the Browser. Insert a new warp into this room. A link between the two warps will automatically be created.
+2. Open the [warp properties window](#warp-properties) by double clicking on the warp. Select the destination room from the dropdown box.
+
+Once the destination room has been set, the warp can be moved around using the cursor keys or the properties window.
+
+Note: the warp will also need to be added to the [heightmap](Heightmap) before it will become active.
+
 ### Warp Properties
 
 ![Warps Pane](assets/map8.png)
+
+This is the Warp Properties window, it is opened by:
+
+* Double clicking on a warp in the room view.
+* Double clicking on an warp description in the Warps pane.
+* Selecting a warp and clicking the Open Properties toolbar button.
+
+1. *Source Room*: The current room. This cannot be edited. To change this setting, open up the *Destination Room* in the room editor and alter the *Destination Room* value for the applicable warp.
+2. *Source X*: The position of the warp in the source room along the X axis (i.e. the position along the SW/NE axis).
+3. *Source Y*: The position of the warp in the source room along the Y axis (i.e. the position along the SE/NW axis).
+4. *Destination Room*: The destination room for the warp. This can be the same room as the source.
+5. *Destination X*: The position of the warp in the destination room along the X axis (i.e. the position along the SW/NE axis).
+6. *Destination Y*: The position of the warp in the destination room along the Y axis (i.e. the position along the SE/NW axis).
+7. *Type*: One of `Normal`, `Stairs SE` or `Stairs SW`. A warp should be set to `Normal` unless it is at the top of a flight of stairs. In this case, the warp type should be set to `Stairs SE` or `Stairs SW` depending on the orientation of the staircase. The `Unknown` value isn't used in-game and has unknown effects.
+8. *Size* The size of the warp, in X-units by Y-units. A warp can be up to three cells in length. Larger warps can be synthesised by using multiple smaller warps.
 
 ## Editing Tile Swaps
 
 ![Warps Pane](assets/map7.png)
 
+Tile swaps are used to dynamically modify the [tilemap](3DMaps) on a specific game event - e.g. a switch being activated or a locked door being unlocked. A block of tiles is copied from the *Source Location* to the *Destination Location*. A block of heightmap cells is also copied from an independent *Source Location* to a separate *Destination location* on the [heightmap](Heightmap).
+
+Tile swaps can be edited through the [tilemap](3DMaps) and [heightmap](Heightmap) subviews. However, it is still possible to interract with them through the room view. A tileswap can be selected by clicking on it, or by selecting it in the Swaps pane - a tile swap source is shown in blue, and a tile swap destination is shown in red. A tile swap can be previewed by right clicking on the dashed region. A solid outline indicates that a tile swap is currently being previewed.
+
+The preview can be reset by right clicking on the tile swap. This reverts the border back to a dashed outline.
+
+The buttons have the following effects:
+1. *Add tile swap / door*: Adds a new tileswap or door, depending on whether the tileswap subview (5) or door subview (6) is open.
+2. *Delete selected tileswap / door*: Deletes the selected tile swap / door.
+3. *Move tileswap up list*: Moves the selected tileswap up the list of tileswaps, decrementing its tile swap index.
+3. *Move tileswap down list*: Moves the selected tileswap down the list of tileswaps, incrementing its tile swap index.
+
 ### Tile Swap Properties
 
 ![Warps Pane](assets/map9.png)
 
+The tile swap properties window can be opened by double clicking on a tile swap or a tile swap entry in the Tile Swaps pane.
+
+The buttons have the following effects:
+1. *Tile Swaps tab*: Opens the tile swaps list.
+2. *Doors tab*: Opens the door list. Doors are described in [Editing Doors](#editing-doors).
+1. *Add tile swap / door*: Adds a new tileswap or door, depending on whether the tileswap tab (1) or door tab (2) is open.
+2. *Delete selected tileswap / door*: Deletes the selected tile swap / door.
+3. *Move tileswap up list*: Moves the selected tileswap up the list of tileswaps, decrementing its tile swap index.
+3. *Move tileswap down list*: Moves the selected tileswap down the list of tileswaps, incrementing its tile swap index.
+
+The following properties can be edited:
+
+1. *Type*: Can be one of `Floor`, `Wall NW` or `Wall NE`. This determines the shape of the swap region on the [tilemap](3DMaps).
+2. *Map Src X*: The position of the source swap region on the [tilemap](3DMaps) along the X axis (i.e. the position along the SW/NE axis).
+3. *Map Src Y*: The position of the source swap region on the [tilemap](3DMaps) along the Y axis (i.e. the position along the SE/NW axis).
+4. *Map Dst X*: The position of the destination swap on the [tilemap](3DMaps) region along the X axis (i.e. the position along the SW/NE axis).
+5. *Map Dst Y*: The position of the destination swap on the [tilemap](3DMaps) region along the Y axis (i.e. the position along the SE/NW axis).
+6. *Map Width*: The width of the overall swap region on the [tilemap](3DMaps).
+7. *Map Height*: The height of the destination swap region on the [tilemap](3DMaps).
+8. *Heightmap Src X*: The position of the source swap region on the [heightmap](Heightmap) along the X axis (i.e. the position along the SW/NE axis). 
+9. *Heightmap Src Y*: The position of the source swap region on the [heightmap](Heightmap) along the Y axis (i.e. the position along the SE/NW axis).
+10. *Heightmap Dst X*: The position of the destination swap region on the [heightmap](Heightmap) along the X axis (i.e. the position along the SW/NE axis). 
+11. *Heightmap Dst Y*: The position of the destination swap region on the [heightmap](Heightmap) along the Y axis (i.e. the position along the SE/NW axis).  
+12. *Heightmap Width*: The width of the overall swap region on the [heightmap](Heightmap).
+13. *Heightmap Height*: The height of the overall swap region on the [heightmap](Heightmap).
+
+
 ## Editing Doors
+
+Certain maps contain doors that can be opened by the player or through a scripted event. Doors can be thought of as a specialised case of tile swaps.
+
+A door can only be placed over a [heightmap](Heightmap) cell that contains one of the "Door Nudger" behaviours. When the door is activated, the foreground blocks that make up the door are cleared, giving the appearance of an open door.
+
+Doors can be edited through the [tilemap](3DMaps) subview. However, it is still possible to interract with them through the room view. A door can be selected by clicking on it, or by selecting it in the Swaps pane - doors are always shown with a magenta outline. A door opening can be previewed by right clicking on the dashed region. A solid outline indicates that a door is currently being previewed.
+
+The preview can be reset by right clicking on the door. This reverts the border back to a dashed outline.
 
 ### Door Properties
 
 ![Warps Pane](assets/map10.png)
+
+The door properties window can be opened by double clicking on a door or a door entry in the Swaps pane.
+
+The buttons have the same effect as in the [Tile Swaps Properties](#tile-swap-properties) view.
+
+The following properties can be edited:
+1. *X*: The position of the door region on the [heightmap](Heightmap) along the X axis (i.e. the position along the SW/NE axis).
+2. *Y*: The position of the door region on the [heightmap](Heightmap) along the Y axis (i.e. the position along the SE/NW axis).
+3. *Size*: The size of the door. Can be one of `1x4`, `2x4` or `2x5`. This determines the shape of the door region on the [tilemap](3DMaps).
 
 ## Editing Flags
 
@@ -129,6 +275,8 @@ The layers pane can be used to control the visibility and opacity of individual 
 ![Warps Pane](assets/map14.png)
 
 ## Properties
+
+This is a summary of all the room properties that can be seen and edited in the Properties window.
 
 | Property           | Description                         |
 |--------------------|-------------------------------------|
