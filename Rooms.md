@@ -309,11 +309,26 @@ Note that there is a hard limit of 256 total chests in the whole game.
 
 ## Editing Dialogue
 
-![Warps Pane](assets/map13.png)
+![Dialogue Window](assets/map13.png)
+
+The dialogue window can be opened through the toolbar or by selecting "Dialogue..." from the "Edit" menu.
+
+The game script contains dialogue for each character in the game. Each entity in the room has a *Dialogue* ID associated with it. This window maps script characters to the entity Dialogue ID. 
+
+Characters can be added to the room table by pressing the "+" button (1) and  removed by pressing the "-" button (2). The Index and Entity values are filled in automatically. The character that maps to this dialouge ID can be set by slowly double clicking on the *Character* cell.
+
+Note that signs are marked on the [Heightmap](Heightmap). Sign index #0 is always assigned to Dialogue ID 0, sign index #1 to Dialogue ID 1, etc.
 
 ## Errors
 
-![Warps Pane](assets/map14.png)
+![Errors Dialog](assets/map14.png)
+
+The errors dialogue shows a list of all potential errors that a room contains.
+
+Currently, only palette clash errors are shown. These occur when two entities with different palettes are configured to use the same palette slot. This error can be fixed by:
+1. Changing one of the entities to use a free palette slot.
+2. If applicable, changing one of the entities to use the global player palette or room palette.
+3. Removing the entities that are causing the palette clashes.
 
 ## Properties
 
