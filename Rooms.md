@@ -260,11 +260,52 @@ The following properties can be edited:
 
 ## Editing Flags
 
-![Warps Pane](assets/map11.png)
+![Flags Dialog](assets/map11.png)
+
+The flags dialog can be opened through the toolbar or by selecting "Flags..." from the "Edit" menu.
+
+There are multiple tabs for all of the different flag types used by the room. Flags are checked each time the room is entered. They are not checked whilst the player is in the room. These flags are explained in detail below.
+
+Flags can be modified by using the buttons in the bottom left:
+1. A new flag condition can be added by clicking on the "+" button.
+2. A flag condition can be deleted by clicking on the "-" button.
+3. When appropriate, a flag condition can be moved up the list by pressing the Up Arrow button.
+4. When appropriate, a flag condition can be moved down the list by pressing the Down Arrow button.
+A flag condition can be modified by slowly double clicking the applicable cell, or by selecting the cell and pressing `Enter`.
+
+The following flags can be modified:
+
+5. *Room Transitions* - This is the most basic and flexible flag check. If the specified flag is set, then the player is automatically warped to the specified room. This is useful - e.g. for rooms that have complex tilemap changes (e.g. the Thieves Hideout) or for rooms that have different entity layouts at different stages in the game (e.g. Castle Mercator). Note that warps are preserved from the original room.
+6. *Entity Visibility* - This hides a single entity depending on the value of a flag. The entity can be hidden if the flag is set or cleared, depending on the value of the "Hide Entity When" column.
+7. *One Time Entity Visibility* - This is similar to the *Entity Visibility* flag check, except that there are two flag operations. The entity is hidden until the first flag check (*Show Flag*) is satisfied, and is hidden again when the second flag check (*Hide Flag*) is satisfied. This gives the effect of only displaying a entity for a fixed period of time. As with *Entity Visibility* flag conditions, the show and hide operations can be triggered if the flag is set or cleared, depending on the value of the *When* column.
+8. *Multiple Entity Visibility* - This hides multiple entities when the specified flag is *set*. When the flag is set, all entities with an index greater than or equal to the *Start Entity* index are hidden when the room is loaded. This is mostly used to permanently remove enemies from a room once it has been cleared. Note that this operation is only triggered on a flag set condition.
+9. *Locked Door (Entity)* - This hides the specified "Locked Door" entity once it has been opened with a key. Note that the locked door entity should have the highest index in the room, as all entities with an index above this will be hidden as well.
+10. *Permanent Switches* - This sets the specified switch entity as "active" on room load if the specified flag is set.
+11. *Sacred Trees* - This tab is used to assign a flag to each sacred tree in the room. The flag is set when the tree is cut down, and if the flag is set on room load then the tree is automatically hidden.
+12. *Tile Swap Flags* - Flag conditions on this tab are used to automatically apply a tile swap on entering a room. If the *Always* box is ticked, then the tile swap is always applied when the room is loaded. Otherwise, the tile swap is applied when the specified flag is set. The *Index* column needs to match the index of the required tile swap. This is used for certain tile swap effects, like droppable vines.
+13. *Locked Door (Tile Swap)* - These are used to check whether a "Tile Swap" locked door has been opened. If the *Always* box is ticked, then the tile swap is always applied when the room is loaded. Otherwise, the tile swap is applied when the specified flag is set, i.e. when the door is opened with the key. The *Index* column needs to match the index of the required tile swap.
+14. *Tree Warp Flag* - These flags are used to check if a tree warp should be active. The *Room 1* and *Room 2* parameters should be set to the first and second linked trees. If the flag is active, then the tree link is enabled.
 
 ## Editing Chests
 
-![Warps Pane](assets/map12.png)
+![Chests Dialog](assets/map12.png)
+
+The chests dialog can be opened through the toolbar or by selecting "Chests..." from the "Edit" menu. The list is automatically populated with all chest entities in the room.
+
+If the *Chests Enabled* box (1) is ticked, then each chest in the room will have unique contents and independent opened flags. Otherwise, the contents and opened flags will be copied from the last room that has chests marked as Enabled. This is useful, e.g. if you have multiple versions of the same room that are active depending on the value of certain game flags.
+
+The chest contents can be set by slowly double clicking on the *Contents* cell, and then specifying the item from the dropdown.
+
+The following special contents can also be set:
+| Item           | Contents    |
+|----------------|-------------|
+| No63           | Empty Chest |
+| Broad Sword    | 5 Golds     |
+| Leather Breast | 20 Golds    |
+| Leather Boots  | 50 Golds    |
+| None           | 200 Golds   |
+
+Note that there is a hard limit of 256 total chests in the whole game.
 
 ## Editing Dialogue
 
