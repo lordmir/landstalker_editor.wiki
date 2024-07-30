@@ -7,9 +7,9 @@ The tileset editor allows you to view and edit the tilesets used for the various
 ![Tileset Editor](assets/tileset1.png)
 
 The editor is divided into five main sections:
-1. *Tile editor* - this is where the individual tile pixels can be edited for the selected tile.
+1. *Tile editor* - this is where the individual tile pixels can be edited for the selected tile. Use the left mouse button to set the current pixel to the primary colour, and the right mouse button to set the current pixel to the secondary colour.
 2. *Tileset editor* - this is where an individual tile in the tileset can be selected for editing in the *Tile editor*. Tiles can also be added, deleted and rearranged here.
-3. *Palette editor* - This allows the selection of a primary and secondary colour for tile editing. Double clicking on a colour will allow the user to change that colour in the palette.
+3. *Palette editor* - This allows the selection of a primary (left-click) and secondary (right-click) colour for tile editing. Double clicking on a colour will allow the user to change that colour in the palette.
 4. *Toolbar* - This contains various controls for viewing and editing the tiles.
 
 ## Toolbar
