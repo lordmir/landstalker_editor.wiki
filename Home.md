@@ -2,11 +2,11 @@
 
 This tool allows users to view or modify the assets contained in Landstalker ROMs or the [Landstalker Disassembly project](https://github.com/lordmir/landstalker_disasm).
 
-General Information, opening and saving ROMs/Assembly files: [General Information](General). It is worth reading this section before continuing.
+General Information on the editor, e.g. opening and saving ROMs/Assembly files, can be found here: [General Information](General). **It is worth reading this section before continuing.**
 
-Instructions on building from source: [Readme](https://github.com/lordmir/landstalker_editor/blob/master/README.md)
+Instructions on building from source can be found here: [Readme](https://github.com/lordmir/landstalker_editor/blob/master/README.md)
 
-After opening a project, the following assets can be seen in the browser section:
+After opening a ROM or Assembly, the following assets can be seen in the browser section:
 
 ![Editor](assets/main2.png)
 
@@ -14,7 +14,7 @@ After opening a project, the following assets can be seen in the browser section
 
 1. [Strings](Strings) - The strings used in the game
 2. [Tilesets](Tilesets) - The tilesets used in the maps, including animated tiles.
-3. [Graphics](Graphics) - Miscellaneous grpahics and fonts.
+3. [Graphics](Graphics) - Miscellaneous graphics and fonts.
    1. [2D Tilemaps](2DMaps) - 2D Tilemap editor.
 4. [Blocksets](Blocksets) - Editor for the blocksets used in the isometric tilemaps.
 5. [Palettes](Palettes) - All colour palettes used in the game.
