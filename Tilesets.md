@@ -51,21 +51,21 @@ Palettes can also be viewed and edited in the [Palette Editor](Palettes).
 
 There are a few properties that can be examined and set for each tileset:
 
-| Property name | Description                 |
-|---------------|-----------------------------|
-| Name | The name of the tileset |
-| Start Address | The start address of the tileset in ROM |
-| End Address | The end address of the tileset in ROM |
-| Filename | The filename of the tileset |
-| Original size | The compressed size of the tileset, in bytes |
+| Property name     | Description                 |
+|-------------------|-----------------------------|
+| Name              | The name of the tileset |
+| Start Address     | The start address of the tileset in ROM |
+| End Address       | The end address of the tileset in ROM |
+| Filename          | The filename of the tileset |
+| Original size     | The compressed size of the tileset, in bytes |
 | Uncompressed size | The uncompressed size of the tileset, in bytes |
-| Palette | The palette to be used for displaying the tileset. |
-| Colour indicies | This sets the mapping between the palette colours and the colours used in the tileset. This is most useful for low bitdepth tilesets - e.g. fonts. Note tat this just affects the visualisation of the tileset and the changes are not permanent. Permanently changing the colour mapping would require some assembly editing. |
-| LZ77 Compressed | Indicates whether the tileset is LZ77 compressed |
-| Tile Count | The total count of the tiles in the tileset |
-| Tile Width | The width of the tiles, in pixels |
-| Tile Height | The height of the tiles, in pixels |
-| Tile bitdepth | The number of bits per pixel used. Four is the maximum, and indicates 16 possible colours per pixel. |
+| Palette           | The palette to be used for displaying the tileset. |
+| Colour indicies   | This sets the mapping between the palette colours and the colours used in the tileset. This is most useful for low bitdepth tilesets - e.g. fonts. Note that this setting only affects the visualisation of the tileset and changes to this setting are not permanent. Permanently changing the colour mapping requires some assembly editing. |
+| LZ77 Compressed   | Indicates whether the tileset is LZ77 compressed |
+| Tile Count        | The total count of the tiles in the tileset |
+| Tile Width        | The width of the tiles, in pixels |
+| Tile Height       | The height of the tiles, in pixels |
+| Tile bitdepth     | The number of bits per pixel used. Four is the maximum, and indicates 16 possible colours per pixel. |
 | Tile Block Layout | For more complex tilesets, this indicates how individual tiles are mapped into blocks. |
 
 ## Animated Tilesets
@@ -80,6 +80,6 @@ Each secondary tileset contians some additional properties that tells the game h
 |-----------------------|-----------------------------|
 | Base Tileset          | The index of the base tileset that the animation is applied to. |
 | Start from tile       | The tile index of the first tile that the animation should be applied to. |
-| Number of tiles       | The total number of tiles used in each frame of the animation. |
+| Number of tiles       | The total number of tiles used in each frame of the animation. Needs to be a multiple of 2. |
 | Number of frames      | The total number of frames used in this animation. The total size of the tileset should equal the product of the frame count and the tiles per frame count. |
 | Animation Speed (FPS) | The rate at which the animation frames are cycled. |
